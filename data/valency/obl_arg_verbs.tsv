@@ -1,0 +1,135 @@
+# Verbs that govern a bare dative or ablative complement → obl:arg
+# All lemmas stored in u-form (v→u normalised) to match pipeline output.
+# The loader also applies latin_norm, so v-forms resolve correctly too.
+#
+# gov_case: Dat | Abl
+# source: curated | corpus (data-driven from PROIEL/CIRCSE/LLCT/ITTB/UDante scan)
+# TBs: number of independent treebanks confirming ≥90% obl:arg rate (bare case)
+#
+# === CLASSICAL "SPECIAL VERBS" (curated, traditional Latin grammar) ===
+# --- Dative-governing ---
+lemma	gov_case	source	TBs
+pareo	Dat	curated	5
+oboedio	Dat	curated	5
+obtempero	Dat	curated	3
+obsequor	Dat	curated	3
+adhaereo	Dat	curated	3
+seruio	Dat	curated	3
+inseruio	Dat	curated	2
+parco	Dat	curated	4
+ignosco	Dat	curated	3
+cedo	Dat	curated	3
+noceo	Dat	curated	5
+officio	Dat	curated	3
+placeo	Dat	curated	5
+displiceo	Dat	curated	4
+faueo	Dat	curated	4
+studeo	Dat	curated	4
+credo	Dat	curated	5
+fido	Dat	curated	3
+confido	Dat	curated	4
+diffido	Dat	curated	3
+aduersor	Dat	curated	3
+opitulor	Dat	curated	3
+auxilior	Dat	curated	3
+subuenio	Dat	curated	3
+succurro	Dat	curated	4
+medeor	Dat	curated	3
+blandior	Dat	curated	3
+irascor	Dat	curated	3
+inuideo	Dat	curated	4
+suadeo	Dat	curated	4
+persuadeo	Dat	curated	4
+nubo	Dat	curated	3
+supplico	Dat	curated	3
+gratulor	Dat	curated	3
+minor	Dat	curated	3
+impero	Dat	curated	5
+# --- Ablative-governing ---
+utor	Abl	curated	5
+abutor	Abl	curated	4
+fruor	Abl	curated	5
+fungor	Abl	curated	5
+potior	Abl	curated	4
+uescor	Abl	curated	3
+careo	Abl	curated	5
+egeo	Abl	curated	5
+indigeo	Abl	curated	4
+abstineo	Abl	curated	3
+abundo	Abl	curated	3
+dignor	Abl	curated	3
+glorior	Abl	curated	3
+nitor	Abl	curated	4
+#
+# === DATA-DRIVEN ADDITIONS (corpus scan, bare Dat/Abl, ≥3 TBs, ≥90%) ===
+# 5-treebank verbs
+do	Dat	corpus	5
+dico	Dat	corpus	5
+reddo	Dat	corpus	5
+offero	Dat	corpus	5
+debeo	Dat	corpus	5
+trado	Dat	corpus	5
+licet	Dat	corpus	5
+impono	Dat	corpus	5
+ostendo	Dat	corpus	5
+mando	Dat	corpus	5
+relinquo	Dat	corpus	5
+paro	Dat	corpus	5
+concedo	Dat	corpus	5
+dono	Dat	corpus	5
+fero	Dat	corpus	5
+restituo	Dat	corpus	5
+# 4-treebank verbs
+insum	Dat	corpus	4
+desum	Dat	corpus	4
+praecipio	Dat	corpus	4
+confero	Dat	corpus	4
+reseruo	Dat	corpus	4
+appareo	Dat	corpus	4
+mitto	Dat	corpus	4
+tribuo	Dat	corpus	4
+ministro	Dat	corpus	4
+affero	Dat	corpus	4
+oppono	Dat	corpus	4
+prosum	Dat	corpus	4
+sufficio	Dat	corpus	4
+contingo	Dat	corpus	4
+promitto	Dat	corpus	4
+refero	Dat	corpus	4
+ascribo	Dat	corpus	4
+obicio	Dat	corpus	4
+assigno	Dat	corpus	4
+contradico	Dat	corpus	4
+monstro	Dat	corpus	4
+accedo	Dat	corpus	4
+# 3-treebank verbs (≥95%, ≥20 tokens)
+conuenio	Dat	corpus	3
+competo	Dat	corpus	3
+subicio	Dat	corpus	3
+respondeo	Dat	corpus	3
+repugno	Dat	corpus	3
+loquor	Dat	corpus	3
+exhibeo	Dat	corpus	3
+scribo	Dat	corpus	3
+dimitto	Dat	corpus	3
+nuntio	Dat	corpus	3
+resisto	Dat	corpus	3
+praesto	Dat	corpus	3
+subiaceo	Dat	corpus	3
+praesum	Dat	corpus	3
+ago	Dat	corpus	3
+committo	Dat	corpus	3
+appropinquo	Dat	corpus	3
+addo	Dat	corpus	3
+consentio	Dat	corpus	3
+occurro	Dat	corpus	3
+praebeo	Dat	corpus	3
+imputo	Dat	corpus	3
+derogo	Dat	corpus	3
+commendo	Dat	corpus	3
+persoluo	Dat	corpus	3
+narro	Dat	corpus	3
+permitto	Dat	corpus	3
+# Ablative additions (≥3 TBs, ≥90%)
+perfruor	Abl	corpus	3
+intersum	Abl	corpus	2

@@ -1,0 +1,173 @@
+process-perseus:
+  cmd: python -m weasel run process-perseus
+  script:
+    - python scripts/process_treebank.py --treebank perseus --input-dir assets/raw/UD_Latin-Perseus
+      --output-dir assets/processed --verbose --force
+  deps:
+    - path: assets/raw/UD_Latin-Perseus/HM-la_perseus-ud-train.conllu
+      md5: 3943ba314c965fde619cd72f298aaef8
+    - path: assets/raw/UD_Latin-Perseus/HM-la_perseus-ud-test.conllu
+      md5: 9fd09d6b0e3adf6a0cc10c72ba444132
+  outs:
+    - path: assets/processed/la_perseus-ud-train.conllu
+      md5: a4f9e406cc433a45015d59581c037c94
+    - path: assets/processed/la_perseus-ud-test.conllu
+      md5: e937c66ef8feef0513519001b3508373
+process-circse:
+  cmd: python -m weasel run process-circse
+  script:
+    - python scripts/process_treebank.py --treebank circse --input-dir assets/raw/UD_Latin-CIRCSE
+      --output-dir assets/processed --verbose --force
+  deps:
+    - path: assets/raw/UD_Latin-CIRCSE/la_circse-ud-train.conllu
+      md5: b3f776b37ec68ee4c4d0fdc41847cbb7
+    - path: assets/raw/UD_Latin-CIRCSE/la_circse-ud-dev.conllu
+      md5: 8ae928bcdd00060b4fc4c9d6c1293f18
+    - path: assets/raw/UD_Latin-CIRCSE/la_circse-ud-test.conllu
+      md5: 8f3ffce4f5d3774681d78c177a93f324
+  outs:
+    - path: assets/processed/la_circse-ud-train.conllu
+      md5: 294d22e679a9a1aace0d86d950555987
+    - path: assets/processed/la_circse-ud-dev.conllu
+      md5: f5f83706f9d11655744487afdd037565
+    - path: assets/processed/la_circse-ud-test.conllu
+      md5: b45c2a88b53ef757029add6e1db51d07
+process-proiel:
+  cmd: python -m weasel run process-proiel
+  script:
+    - python scripts/process_treebank.py --treebank proiel --input-dir assets/raw/UD_Latin-PROIEL
+      --output-dir assets/processed --verbose --force
+  deps:
+    - path: assets/raw/UD_Latin-PROIEL/HM-la_proiel-ud-train.conllu
+      md5: 8511713465117fc8ec0731db41bdde5e
+    - path: assets/raw/UD_Latin-PROIEL/HM-la_proiel-ud-dev.conllu
+      md5: 86d20b046b2fc8c0033fe17367e5e797
+    - path: assets/raw/UD_Latin-PROIEL/HM-la_proiel-ud-test.conllu
+      md5: d10075c7f91aa77218f7aae86ae09d15
+  outs:
+    - path: assets/processed/la_proiel-ud-train.conllu
+      md5: 7ceac1cd47ad3aa2bc01662658f8d032
+    - path: assets/processed/la_proiel-ud-dev.conllu
+      md5: 7142079077f5e3afeedd4131af71c36e
+    - path: assets/processed/la_proiel-ud-test.conllu
+      md5: dc6bb787b5bcf271b70002ab1ad0ea7e
+process-udante:
+  cmd: python -m weasel run process-udante
+  script:
+    - python scripts/process_treebank.py --treebank udante --input-dir assets/raw/UD_Latin-UDante
+      --output-dir assets/processed --verbose --force
+  deps:
+    - path: assets/raw/UD_Latin-UDante/HM-la_udante-ud-train.conllu
+      md5: 7a614f0303cce0163c8d872f40ec8bf9
+    - path: assets/raw/UD_Latin-UDante/HM-la_udante-ud-dev.conllu
+      md5: 48310351e0b82f8796d75a57f7ff5f6a
+    - path: assets/raw/UD_Latin-UDante/HM-la_udante-ud-test.conllu
+      md5: 484a34490e332c6096b5f9ef7c37a4ab
+  outs:
+    - path: assets/processed/la_udante-ud-train.conllu
+      md5: e078e676d2742644432509883ade287a
+    - path: assets/processed/la_udante-ud-dev.conllu
+      md5: ea51098c58c700a9ffe954eaed616c69
+    - path: assets/processed/la_udante-ud-test.conllu
+      md5: d2fcf642bcd45810313be032bc510698
+process-llct:
+  cmd: python -m weasel run process-llct
+  script:
+    - python scripts/process_treebank.py --treebank llct --input-dir assets/raw/UD_Latin-LLCT
+      --output-dir assets/processed --verbose --force
+  deps:
+    - path: assets/raw/UD_Latin-LLCT/HM-la_llct-ud-train.conllu
+      md5: 82fe405d580036acef6a691d76f5799c
+    - path: assets/raw/UD_Latin-LLCT/HM-la_llct-ud-dev.conllu
+      md5: 82e6a19a155184c5c5abea630e78dca8
+    - path: assets/raw/UD_Latin-LLCT/HM-la_llct-ud-test.conllu
+      md5: b0b3027a9e4da58e38e86ac16343d1f6
+  outs:
+    - path: assets/processed/la_llct-ud-train.conllu
+      md5: 8fb89c99a8c757cdef17b8406f111217
+    - path: assets/processed/la_llct-ud-dev.conllu
+      md5: 43e028f3c66dc8d1be0287332a230e5b
+    - path: assets/processed/la_llct-ud-test.conllu
+      md5: 4e315f8f538e4b5c4e9def752dbe5871
+process-ittb:
+  cmd: python -m weasel run process-ittb
+  script:
+    - python scripts/process_treebank.py --treebank ittb --input-dir assets/raw/UD_Latin-ITTB
+      --output-dir assets/processed --verbose --force
+  deps:
+    - path: assets/raw/UD_Latin-ITTB/HM-la_ittb-ud-train.conllu
+      md5: 7c113ac3d9106edc90ecb1ca8eae0878
+    - path: assets/raw/UD_Latin-ITTB/HM-la_ittb-ud-dev.conllu
+      md5: 3954a5729ff5bec5085044a1dde67c54
+    - path: assets/raw/UD_Latin-ITTB/HM-la_ittb-ud-test.conllu
+      md5: 8c4d9bcaddb977ef19d59e8dbf2479c8
+  outs:
+    - path: assets/processed/la_ittb-ud-train.conllu
+      md5: 7aade8ffdef04704a938c31d9676002c
+    - path: assets/processed/la_ittb-ud-dev.conllu
+      md5: 438648a427e7b3724b568e4a533658ea
+    - path: assets/processed/la_ittb-ud-test.conllu
+      md5: 64d2d8502491ce5db9411ca1143310eb
+convert:
+  cmd: python -m weasel run convert
+  script:
+    - python -m spacy convert assets/processed/la_circse-ud-train.conllu corpus/train/
+      --converter conllu --n-sents 10 --merge-subtokens
+    - python -m spacy convert assets/processed/la_circse-ud-dev.conllu corpus/dev/
+      --converter conllu --n-sents 10 --merge-subtokens
+    - python -m spacy convert assets/processed/la_circse-ud-test.conllu corpus/test/
+      --converter conllu --n-sents 10 --merge-subtokens
+  deps:
+    - path: assets/processed/la_circse-ud-train.conllu
+      md5: f350b42c51d64d48742b0f1c9e299e35
+  outs:
+    - path: corpus/train/la_circse-ud-train.spacy
+      md5: b8148e9e3832652322ffe65e3b4d11a7
+process:
+  cmd: python -m weasel run process
+  script:
+    - python scripts/process_treebank.py --treebank circse --input-dir assets/raw/UD_Latin-CIRCSE
+      --output-dir assets/processed --verbose --force
+  deps:
+    - path: assets/raw/UD_Latin-CIRCSE
+      md5: c4196802c7e1bd1b054a1d96f4295910
+  outs:
+    - path: assets/processed/la_circse-ud-train.conllu
+      md5: 294d22e679a9a1aace0d86d950555987
+validate:
+  cmd: python -m weasel run validate
+  script:
+    - python scripts/validate/validate_conllu.py --input-dir assets/processed --pattern
+      "la_circse-ud-*.conllu" --verbose --output reports/circse-validation.txt
+  deps:
+    - path: assets/processed/la_circse-ud-train.conllu
+      md5: 330ae2615fd449c2397c32af21d85fb4
+  outs:
+    - path: reports/circse-validation.txt
+      md5: bdc849eb6fe78716e0c5170e0b270cdd
+audit:
+  cmd: python -m weasel run audit
+  script:
+    - python scripts/validate/audit_corpus.py --corpus-dir corpus/ --json reports/UD_Latin-CIRCSE-audit.json
+      --report reports/UD_Latin-CIRCSE-audit.md
+  deps:
+    - path: corpus/train/la_circse-ud-train.spacy
+      md5: a1c5226a637ef796f01c041ee65547c8
+  outs:
+    - path: reports/UD_Latin-CIRCSE-audit.json
+      md5: effd7c38392747f25898dcf73f5b5f75
+    - path: reports/UD_Latin-CIRCSE-audit.md
+      md5: d32f60e155273b5df901d9f66c4d7705
+preflight:
+  cmd: python -m weasel run preflight
+  script:
+    - python scripts/validate/preflight.py --input-dir assets/raw/UD_Latin-CIRCSE
+      --output-json reports/circse-preflight.json --output-md reports/circse-preflight.md
+  deps:
+    - path: assets/raw/UD_Latin-CIRCSE
+      md5: c4196802c7e1bd1b054a1d96f4295910
+  outs:
+    - path: reports/circse-preflight.json
+      md5: 5a3818b48935b578f21945e24362ffe9
+    - path: reports/circse-preflight.md
+      md5: 1653773a9aef29873c4c362e72549cec

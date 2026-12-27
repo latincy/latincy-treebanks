@@ -1,0 +1,114 @@
+# LatinCy conformance profile — the executable target every release must meet.
+# Enforced by scripts/validate/conformance.py (blocking gate in the mint).
+# Data, not guidelines prose. Policy entries are PJB decisions (dated).
+
+version: 1
+
+# Per-source column trust. syntax: false -> HEAD/DEPREL must be '_' in combined
+# files and the source must be absent from the dependency-filtered file.
+sources:
+  lasla: {train_only: true, syntax: false}
+  harrington: {train_only: true, syntax: true}
+
+# Policy (PJB 2026-10-13: "esse = UPOS/AUX XPOS/verb"; departs from UD Latin's
+# existential-sum = VERB). Overrides the data-derived closed-class table.
+upos_by_lemma_policy:
+  sum: [AUX]
+
+thresholds:
+  min_cell: 100                      # a rate is checked only on >= this many tokens
+  case_to_predicate_max: 0.10        # share of `case` whose head is VERB/AUX (UD sources 0-4.2%)
+  content_under_function_max: 0.02   # content words headed by a case/mark token, per case/mark token
+  placeholder_max: 0.05              # share of sentences that are flat `dep` stars
+  leaf_violation_max: 0.05           # function-word relation with a non-allowed child (UD sources <= 3.0%)
+  rel_upos_off_max: 0.05             # relation whose token UPOS is outside its allowed set
+  closed_class_off_max: 0.10         # a closed-class lemma's tokens outside its allowed UPOS set
+  closed_class_min_n: 20
+  feats_min_n: 20                    # a (lemma, UPOS, VerbForm) slot counts for a source at >= this many tokens
+  feats_present: 0.90                # feature "marked" by a source on a slot
+  feats_absent: 0.10                 # feature "omitted" by a source on a slot
+  feats_report_min_tokens: 200       # report a (slot, feature) split only above this many tokens
+
+# FEATS conventions (PJB decisions, dated): {"UPOS[/VerbForm]": {Feature: rule}}, rule =
+# required | forbidden | {rule, lemmas: [...]} | {rule, except_lemmas: [...]}.
+# Undecided lemma-controlled splits are reported as REVIEW (feats_split_*); a decided one
+# lives here and FAILs any source that violates it. Abbreviations (form ending '.') are
+# exempt. Implemented by scripts/harmonize/feats_policy.py.
+# PJB 2026-10-13: "LatinCy personality"; "Maximally consistency and conformity across
+# resulting treebanks"; balance what Latinists want with UD ("if something is present in
+# *any* published treebank, it is likely compliant on some level").
+feats_policy:
+  VERB/Inf: {Aspect: required}
+  AUX/Inf: {Aspect: required}
+  DET:
+    Person: {rule: required, lemmas: [meus, noster, tuus, uester, suus]}
+    NumType: {rule: required, lemmas: [complures, quantuscumque]}   # PJB 2026-10-28 (vocab)
+    PronType:                                         # PJB 2026-10-28 (vocab)
+      - {rule: required, lemmas: [complures, uterlibet]}
+      - {rule: forbidden, lemmas: [solus]}
+  CCONJ:
+    Polarity: {rule: required, lemmas: [neque, nec, neue, neu]}
+  SCONJ:
+    Polarity: {rule: required, lemmas: [nisi, ni]}
+  PRON:
+    Person: {rule: required, lemmas: [ego, nos, tu, uos, sui]}
+    Number: {rule: forbidden, lemmas: [sui]}
+    Case: {rule: forbidden, lemmas: [nihil, nil]}
+    Gender: {rule: required, lemmas: [nemo]}
+  ADV:                                                # rich features kept (release 0.4)
+    Gender: forbidden
+    Number: forbidden
+    Case: forbidden
+    NumType:                                          # PJB 2026-10-28 (vocab)
+      - {rule: required, lemmas: [quantum, secundo, quarto, septiens]}
+      - {rule: forbidden, lemmas: [quanto]}
+    PronType:                                         # PJB 2026-10-28 (vocab; Rel/Int review pending)
+      - {rule: required, lemmas: [utrum, num, an]}
+      - {rule: forbidden, lemmas: [tunc, praeterea, tanto, aliquando, quasi, ubique, quippe, quodammodo, numquam]}
+  NUM:
+    NumType: required                                   # PJB 2026-10-28: NUM is cardinal-only
+    Number: {rule: forbidden, lemmas: [quattuor, quinque, sex, septem, octo, nouem, decem, undecim,
+                                       duodecim, uiginti, triginta, quadraginta, quinquaginta,
+                                       sexaginta, septuaginta, octoginta, nonaginta, centum]}
+  ADJ:
+    Polarity: {rule: forbidden, except_lemmas: [nullus, neuter]}   # lexically negative, tagged ADJ in places
+    Degree: {rule: required, unless_feature: NumType}   # PJB 2026-10-28: Pos unless a numeral adjective
+  # Gerund / gerundive (PJB 2026-10-13, scripts/harmonize/gerund.py): Gdv is a passive,
+  # prospective verbal adjective; Ger an active verbal noun (neuter singular).
+  # Gender/Number not required: -ndis/-ndo are gender-ambiguous and LASLA has no tree to agree from.
+  VERB/Gdv: {Aspect: required, Voice: required, Case: required}
+  AUX/Gdv: {Aspect: required, Voice: required}
+  VERB/Ger: {Aspect: forbidden, Voice: forbidden, Gender: forbidden, Case: required}
+
+# Relation -> allowed UPOS (UD rel-upos constraints; det allows PRON per UD).
+rel_upos:
+  case: [ADP]
+  cc: [CCONJ]
+  cop: [AUX]
+  aux: [AUX]
+  det: [DET, PRON]
+  nummod: [NUM]
+
+# Function-word relations must be leaves except for these child relations.
+leaf_relations: [case, mark, cc, cop, aux, det]
+leaf_allowed_children: [fixed, goeswith, conj, punct, flat, cc]
+
+# Relation inventory: the 44 labels the UD sources use in 3.10.13.
+relations: [punct, case, obl, nsubj, root, nmod, det, cc, conj, mark, obj, amod, advcl, advmod,
+            cop, discourse, "acl:relcl", xcomp, "obl:arg", "nsubj:pass", acl, "advmod:neg", appos,
+            ccomp, csubj, "aux:pass", "advmod:emph", "obl:agent", "advcl:cmp", "advcl:abs", nummod,
+            flat, "advmod:lmod", "advmod:tmod", fixed, orphan, "csubj:pass", aux, dislocated,
+            vocative, parataxis, dep, reparandum, iobj]
+
+# Closed-class lemma -> allowed UPOS: data/conformance/closed_class_upos.tsv
+# (generated from the pooled UD sources by conformance.py --seed-closed-class).
+# Genuine readings of a closed-class lemma in another class (PJB decisions, 2026-10-28;
+# added to the seeded table):
+closed_class_extra_upos:
+  hic: [ADV]          # adverb hic "here", lemma hic in every source
+  quis: [ADV]         # quid "why?" (CIRCSE)
+  qui: [ADV]          # old ablative qui "how" (LASLA, PROIEL)
+  nihil: [ADV]        # "not at all"
+  uel: [ADV]          # "even"
+  quin: [ADV]         # "indeed, why not"
+  etsi: [ADV]         # corrective "and yet" opening a main clause (PROIEL advmod)

@@ -1,0 +1,135 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "LatinCy Treebanks"
+abstract: "Treebank download, processing, and corpus preparation for Latin NLP"
+authors:
+  - family-names: Burns
+    given-names: Patrick J.
+license: MIT
+repository-code: "https://github.com/latincy/latincy-treebanks"
+references:
+  - type: data
+    title: "Ancient Greek and Latin Dependency Treebank 2.1, Latin (PerseusDL/treebank_data)"
+    url: "https://github.com/PerseusDL/treebank_data"
+    authors:
+      - name: "The Perseus Digital Library, Tufts University"
+    license: CC-BY-SA-3.0
+  - type: data
+    title: "Gesner, Historiae animalium lib. 1: De quadrupedibus viviparis (Zurich: Froschauer, 1551)"
+    url: "https://archive.org/details/bub_gb_7z8ZzHJ_WRMC"
+    authors:
+      - name: "Conrad Gesner (d. 1565)"
+  - type: data
+    title: "Harrington trees (Perseids)"
+    url: "https://github.com/perseids-publications/harrington-trees"
+    authors:
+      - name: "J. M. Harrington and students"
+      - name: "The Perseids Project"
+    license: CC-BY-SA-4.0
+  - type: data
+    title: "LASLA (CIRCSE/LASLA, CoNLL-U-P)"
+    url: "https://github.com/CIRCSE/LASLA"
+    authors:
+      - name: "LASLA, Université de Liège"
+      - name: "LiLa / CIRCSE, Università Cattolica del Sacro Cuore"
+    license: CC-BY-NC-SA-4.0
+  - type: data
+    title: "UD_Latin-CIRCSE"
+    url: "https://github.com/UniversalDependencies/UD_Latin-CIRCSE"
+    authors:
+      - family-names: "Iurescia"
+        given-names: "Federica"
+      - family-names: "Gamba"
+        given-names: "Federica"
+      - family-names: "Cecchini"
+        given-names: "Flavio Massimiliano"
+      - family-names: "Mambrini"
+        given-names: "Francesco"
+      - family-names: "Moretti"
+        given-names: "Giovanni"
+      - family-names: "Passarotti"
+        given-names: "Marco"
+      - family-names: "Ruffolo"
+        given-names: "Paolo"
+    license: CC-BY-SA-4.0
+  - type: data
+    title: "UD_Latin-ITTB"
+    url: "https://github.com/UniversalDependencies/UD_Latin-ITTB"
+    authors:
+      - family-names: "Passarotti"
+        given-names: "Marco"
+      - family-names: "Testori"
+        given-names: "Marinella"
+      - family-names: "Zeman"
+        given-names: "Daniel"
+      - family-names: "González Saavedra"
+        given-names: "Berta"
+      - family-names: "Cecchini"
+        given-names: "Flavio Massimiliano"
+    license: CC-BY-NC-SA-3.0
+  - type: data
+    title: "UD_Latin-LLCT"
+    url: "https://github.com/UniversalDependencies/UD_Latin-LLCT"
+    authors:
+      - family-names: "Korkiakangas"
+        given-names: "Timo"
+      - family-names: "Cecchini"
+        given-names: "Flavio Massimiliano"
+      - family-names: "Passarotti"
+        given-names: "Marco"
+    license: CC-BY-SA-4.0
+  - type: data
+    title: "UD_Latin-PROIEL"
+    url: "https://github.com/UniversalDependencies/UD_Latin-PROIEL"
+    authors:
+      - family-names: "Haug"
+        given-names: "Dag"
+    license: CC-BY-NC-SA-4.0
+  - type: data
+    title: "UD_Latin-Perseus"
+    url: "https://github.com/UniversalDependencies/UD_Latin-Perseus"
+    authors:
+      - family-names: "Celano"
+        given-names: "Giuseppe G. A."
+      - family-names: "Zeman"
+        given-names: "Daniel"
+      - family-names: "Gamba"
+        given-names: "Federica"
+    license: CC-BY-NC-SA-2.5
+  - type: data
+    title: "UD_Latin-UDante"
+    url: "https://github.com/UniversalDependencies/UD_Latin-UDante"
+    authors:
+      - family-names: "Cecchini"
+        given-names: "Flavio Massimiliano"
+      - family-names: "Moretti"
+        given-names: "Giovanni"
+      - family-names: "Passarotti"
+        given-names: "Marco"
+      - family-names: "Sprugnoli"
+        given-names: "Rachele"
+      - family-names: "Corbetta"
+        given-names: "Daniela"
+      - family-names: "Favero"
+        given-names: "Federica"
+      - family-names: "Gamba"
+        given-names: "Federica"
+      - family-names: "de Laurentiis"
+        given-names: "Martina"
+      - family-names: "Pedonese"
+        given-names: "Giulia"
+      - family-names: "Peverelli"
+        given-names: "Andrea"
+      - family-names: "Vagnoni"
+        given-names: "Elena"
+      - family-names: "Tavoni"
+        given-names: "Mirko"
+    license: CC-BY-SA-4.0
+  - type: data
+    title: "Wiktionary (Latin), via Kaikki"
+    url: "https://kaikki.org/dictionary/Latin/"
+    authors:
+      - name: "Wiktionary contributors (Wikimedia Foundation)"
+      - name: "extraction by Tatu Ylonen (Kaikki/wiktextract)"
+    license: CC-BY-SA-4.0

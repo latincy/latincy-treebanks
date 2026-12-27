@@ -1,0 +1,20 @@
+# Double-accusative verbs: person-acc → iobj, thing-acc → obj (Path A)
+# Used for iobj_mode="double_acc" in reinstate_oblique_args.
+# source: curated
+lemma	source
+doceo	curated
+edoceo	curated
+dedoceo	curated
+rogo	curated
+interrogo	curated
+posco	curated
+reposco	curated
+flagito	curated
+oro	curated
+exoro	curated
+obsecro	curated
+percontor	curated
+celo	curated
+moneo	curated
+admoneo	curated
+commoneo	curated

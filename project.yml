@@ -1,0 +1,223 @@
+title: "LatinCy Treebanks"
+description: >
+  Treebank download, processing, and corpus preparation for LatinCy.
+  `weasel assets` fetches the 6 open UD treebanks below, each PINNED to the
+  UD r2.17 release tag for reproducibility (weasel fetches via `git clone -b`,
+  which pins to a branch or tag, not an arbitrary commit; a UD release tag is
+  the correct, content-stable unit since UD content is immutable within a
+  release). r2.17, not r2.18: treebanks 0.4.0 was built from UD commits of
+  2025-11-11 whose .conllu files equal r2.17's (checked against GitHub
+  2026-12-27; r2.18 changes CIRCSE, ITTB, Perseus, UDante); the raw
+  clones predated the r2.18 repin and were never re-fetched.
+  LASLA and Harrington are not plain UD-GitHub repos, so they have
+  their own pinned fetch scripts instead (scripts/treebanks/fetch_lasla_sources.sh
+  @v1.0.1, scripts/treebanks/fetch_perseus_sources.sh + scripts/build_harrington.sh
+  @bef859dc) -- run those separately, then `.venv/bin/python
+  scripts/process_treebank.py --treebank all` to harmonize everything (see
+  README "Building"). The resolved
+  commit SHA behind each pin is recorded per-snapshot by
+  scripts/snapshot-treebanks.sh (manifest "sources" block).
+
+vars:
+  lang: "la"
+  # Retained for the single-treebank commands below (preflight/process/
+  # convert/validate/audit) when invoked one treebank at a time.
+  treebank: "UD_Latin-CIRCSE"
+  name: "circse"
+
+directories:
+  - "assets"
+  - "assets/raw"
+  - "assets/processed"
+  - "assets/combined"
+  - "corpus"
+  - "corpus/train"
+  - "corpus/dev"
+  - "corpus/test"
+  - "reports"
+
+assets:
+  - dest: "assets/raw/UD_Latin-CIRCSE"
+    git:
+      repo: "https://github.com/UniversalDependencies/UD_Latin-CIRCSE"
+      branch: "r2.17"
+      path: ""
+    description: "UD Treebank: UD_Latin-CIRCSE"
+  - dest: "assets/raw/UD_Latin-ITTB"
+    git:
+      repo: "https://github.com/UniversalDependencies/UD_Latin-ITTB"
+      branch: "r2.17"
+      path: ""
+    description: "UD Treebank: UD_Latin-ITTB"
+  - dest: "assets/raw/UD_Latin-LLCT"
+    git:
+      repo: "https://github.com/UniversalDependencies/UD_Latin-LLCT"
+      branch: "r2.17"
+      path: ""
+    description: "UD Treebank: UD_Latin-LLCT"
+  - dest: "assets/raw/UD_Latin-PROIEL"
+    git:
+      repo: "https://github.com/UniversalDependencies/UD_Latin-PROIEL"
+      branch: "r2.17"
+      path: ""
+    description: "UD Treebank: UD_Latin-PROIEL"
+  - dest: "assets/raw/UD_Latin-Perseus"
+    git:
+      repo: "https://github.com/UniversalDependencies/UD_Latin-Perseus"
+      branch: "r2.17"
+      path: ""
+    description: "UD Treebank: UD_Latin-Perseus"
+  - dest: "assets/raw/UD_Latin-UDante"
+    git:
+      repo: "https://github.com/UniversalDependencies/UD_Latin-UDante"
+      branch: "r2.17"
+      path: ""
+    description: "UD Treebank: UD_Latin-UDante"
+
+commands:
+  # ==========================================================================
+  # Whole-corpus build (the canonical path; mirrors README "Building").
+  # Run `weasel assets` FIRST to fetch the 6 pinned UD treebanks, then this
+  # `build` workflow. `weasel assets` cannot be a workflow step, so it stays a
+  # documented prerequisite.
+  # ==========================================================================
+  - name: fetch-sources
+    help: "Fetch the non-UD sources (LASLA @v1.0.1 + Harrington @bef859dc). Run `weasel assets` first for the pinned UD treebanks."
+    script:
+      - "bash scripts/treebanks/fetch_lasla_sources.sh"
+      - "bash scripts/build_harrington.sh"
+
+  - name: process-all
+    help: "Harmonize ALL sources (standardization + lemma/morph/syntax corrections), then convert to corpus/{train,dev,test}/*.spacy for the LatinCy spaCy pipelines"
+    script:
+      - ".venv/bin/python scripts/process_treebank.py --treebank all --force"
+      - ".venv/bin/python scripts/convert_treebanks.py"
+
+  - name: combine
+    help: "Assemble the canonical combined train/dev/test corpus (Option-B routing SSOT)"
+    script:
+      - ".venv/bin/python scripts/build_combined.py --processed assets/processed --out assets/combined"
+    deps:
+      - "assets/processed"
+    outputs:
+      - "assets/combined/la_latincy-ud-train.conllu"
+      - "assets/combined/la_latincy-ud-dev.conllu"
+      - "assets/combined/la_latincy-ud-test.conllu"
+      - "assets/combined/la_latincydep-ud-train.conllu"
+      - "assets/combined/la_latincydep-ud-dev.conllu"
+      - "assets/combined/la_latincydep-ud-test.conllu"
+
+  - name: validate-all
+    help: "Validate all processed CoNLL-U + gate the combined splits (routing audit + conformance profile)"
+    script:
+      - ".venv/bin/python scripts/validate/validate_conllu.py --input-dir assets/processed"
+      - ".venv/bin/python scripts/validate/audit_combined.py assets/combined"
+      - ".venv/bin/python scripts/validate/conformance.py assets/combined"
+
+  # ==========================================================================
+  # Single-treebank helpers. Invoke one treebank at a time by overriding the
+  # vars, e.g.: weasel run process -v vars.treebank=UD_Latin-ITTB -v vars.name=ittb
+  # (defaults are CIRCSE). These do NOT build the whole corpus.
+  # ==========================================================================
+  - name: preflight
+    help: "Pre-harmonization checks on raw treebank data (single treebank)"
+    script:
+      - >-
+        .venv/bin/python scripts/validate/preflight.py
+        --input-dir assets/raw/${vars.treebank}
+        --output-json reports/${vars.name}-preflight.json
+        --output-md reports/${vars.name}-preflight.md
+    deps:
+      - "assets/raw/${vars.treebank}"
+    outputs:
+      - "reports/${vars.name}-preflight.json"
+      - "reports/${vars.name}-preflight.md"
+
+  - name: process
+    help: "Process raw treebank CoNLL-U files (harmonization, normalization)"
+    script:
+      - >-
+        .venv/bin/python scripts/process_treebank.py
+        --treebank ${vars.name}
+        --input-dir assets/raw/${vars.treebank}
+        --output-dir assets/processed
+        --verbose --force
+    deps:
+      - "assets/raw/${vars.treebank}"
+    outputs:
+      - "assets/processed/${vars.lang}_${vars.name}-ud-train.conllu"
+
+  - name: convert
+    help: "Convert processed CoNLL-U to spaCy .spacy format"
+    script:
+      - >-
+        .venv/bin/python -m spacy convert
+        assets/processed/${vars.lang}_${vars.name}-ud-train.conllu
+        corpus/train/
+        --converter conllu
+        --n-sents 10
+        --merge-subtokens
+      - >-
+        .venv/bin/python -m spacy convert
+        assets/processed/${vars.lang}_${vars.name}-ud-dev.conllu
+        corpus/dev/
+        --converter conllu
+        --n-sents 10
+        --merge-subtokens
+      - >-
+        .venv/bin/python -m spacy convert
+        assets/processed/${vars.lang}_${vars.name}-ud-test.conllu
+        corpus/test/
+        --converter conllu
+        --n-sents 10
+        --merge-subtokens
+    deps:
+      - "assets/processed/${vars.lang}_${vars.name}-ud-train.conllu"
+    outputs:
+      - "corpus/train/${vars.lang}_${vars.name}-ud-train.spacy"
+
+  - name: validate
+    help: "Validate processed CoNLL-U structural integrity"
+    script:
+      - >-
+        .venv/bin/python scripts/validate/validate_conllu.py
+        --input-dir assets/processed
+        --pattern "${vars.lang}_${vars.name}-ud-*.conllu"
+        --verbose
+        --output reports/${vars.name}-validation.txt
+    deps:
+      - "assets/processed/${vars.lang}_${vars.name}-ud-train.conllu"
+    outputs:
+      - "reports/${vars.name}-validation.txt"
+
+  - name: audit
+    help: "Run label/dep/punct audit on converted .spacy files"
+    script:
+      - >-
+        .venv/bin/python scripts/validate/audit_corpus.py
+        --corpus-dir corpus/
+        --json reports/${vars.treebank}-audit.json
+        --report reports/${vars.treebank}-audit.md
+    deps:
+      - "corpus/train/${vars.lang}_${vars.name}-ud-train.spacy"
+    outputs:
+      - "reports/${vars.treebank}-audit.json"
+      - "reports/${vars.treebank}-audit.md"
+
+workflows:
+  # Whole-corpus build (canonical). PREREQUISITE: run `weasel assets` first to
+  # fetch the 6 pinned UD treebanks, then `weasel run build`.
+  build:
+    - fetch-sources
+    - process-all
+    - combine
+    - validate-all
+
+  # One treebank end-to-end. Override vars to target a specific treebank, e.g.:
+  #   weasel run treebank -v vars.treebank=UD_Latin-ITTB -v vars.name=ittb
+  treebank:
+    - preflight
+    - process
+    - validate
+    - convert
+    - audit

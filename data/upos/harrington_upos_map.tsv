@@ -1,0 +1,17 @@
+# Built by scripts/build_harrington_upos_map.py — do not edit by hand.
+# Source: AGDT v2.1 (vendor/agdt-v2.1/latin, PIN file) vs processed UD-Perseus; MIN_N=5 MIN_SHARE=0.9 MIN_POOLED=20 MIN_POOLED_SHARE=0.85
+lemma	from_upos	deprel	to_upos	n_aligned	perseus_share	pooled_ud
+alius	ADJ	*	DET	13	0.923	DET 0.991 n=3076
+duo	ADJ	*	NUM	19	1.000	NUM 0.996 n=914
+etiam	SCONJ	*	ADV	34	1.000	ADV 1.000 n=2204
+hic	PRON	*	DET	117	1.000	DET 0.966 n=8469
+idem	PRON	*	DET	7	1.000	DET 0.999 n=1348
+igitur	SCONJ	*	PART	9	1.000	PART 0.999 n=2920
+ille	PRON	*	DET	164	1.000	DET 1.000 n=4242
+iste	PRON	*	DET	9	1.000	DET 1.000 n=579
+primus	NUM	*	ADJ	11	0.909	ADJ 0.944 n=1329
+quamuis	ADV	mark	SCONJ	8	1.000	SCONJ 0.976 n=206
+qui	NOUN	*	PRON	18	1.000	PRON 0.999 n=19541
+siue	SCONJ	*	CCONJ	9	1.000	CCONJ 0.986 n=830
+talis	ADJ	*	DET	8	1.000	DET 0.970 n=665
+ut	ADV	mark	SCONJ	19	1.000	SCONJ 0.881 n=5990

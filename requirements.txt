@@ -1,0 +1,5 @@
+spacy>=3.8.7
+weasel>=0.4.0
+typer>=0.16.0
+conllu>=6.0.0
+udtools==0.2.8

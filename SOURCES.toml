@@ -1,0 +1,58 @@
+# Data inventory (machine-readable): what this repo produces and what each output is built from.
+# ref: a LatinCy catalog resource id, or "<repo>:<artifact>" for another LatinCy repo's output.
+# role: publishes | trains | informs | evaluates | tests | cites | reads.
+# license: SPDX-style id; "internal" = not distributed; "unknown" = nothing declared.
+# Pins: assets/snapshots/treebanks-<version>.manifest.json ("sources").
+schema = 1
+
+[artifacts.processed]
+path = "assets/processed/la_*-ud-{train,dev,test}.conllu"
+license = "internal"
+inputs = [
+  { ref = "ud-latin-circse", role = "publishes", pin = "285bb71c9071df7a416e29b8292bfaa32f62de2a" },
+  { ref = "ud-latin-ittb", role = "publishes", pin = "6e34125869802b440e396823b500ac42786ad336" },
+  { ref = "ud-latin-llct", role = "publishes", pin = "6ee23f2b60594add0d7409682f4192dd4bd5b519" },
+  { ref = "ud-latin-proiel", role = "publishes", pin = "bc36b0223deeaa86d1a5aa48d464770863c0fc7b" },
+  { ref = "ud-latin-perseus", role = "publishes", pin = "92dc1aa1a51f2837a8745790bab36ff74902f47f" },
+  { ref = "ud-latin-udante", role = "publishes", pin = "934b8791a08bb649df40e5104d428f30a2862a9b" },
+  { ref = "lasla", role = "publishes", pin = "v1.0.1 d54a3044dabd9367bad38f0b76f8a95269e6da32", via = "train only, morphology" },
+  { ref = "harrington-trees", role = "publishes", pin = "bef859dc41fd5e62104a6752d979770035468fd2", via = "train only, silver syntax" },
+  { ref = "wiktionary-kaikki", role = "informs", via = "--kaikki gender lookup for LASLA (optional; use per build not recorded)" },
+  { ref = "agdt-latin", role = "evaluates", pin = "bf4334f0af5e13d16b04c1cccd6237e683ac6f5f", via = "scores the Harrington converter; never enters the corpus" },
+]
+
+[artifacts.combined]
+path = "assets/combined/la_latincy{,dep}-ud-{train,dev,test}.conllu; assets/snapshots/treebanks-<version>.tar.gz"
+license = "internal"
+inputs = [
+  { ref = "latincy-treebanks:processed", role = "publishes" },
+]
+
+[artifacts.consensus]
+path = "assets/casing_consensus.json; assets/propn_upos_consensus.json"
+license = "CC-BY-NC-SA-4.0"
+inputs = [
+  { ref = "latincy-treebanks:processed", role = "publishes", via = "lemma lists derived from earlier builds of processed (2026-07-20, 2026-08-01); read by the harmonizer; kept at the bytes 0.4.0 used, since a 0.4.0 build regenerates different lists" },
+]
+
+[artifacts.derived-tables]
+path = "data/feats/rich_lexicon.tsv; data/upos/closed_class_map.tsv; data/conformance/closed_class_upos.tsv; data/conformance/ud_baseline.tsv"
+license = "CC-BY-NC-SA-4.0"
+inputs = [
+  { ref = "latincy-treebanks:processed", role = "publishes", via = "form/lemma feature votes, closed-class UPOS tables and validator error ceilings counted from the harmonized sources" },
+]
+
+[artifacts.harrington-upos-map]
+path = "data/upos/harrington_upos_map.tsv"
+license = "CC-BY-NC-SA-4.0"
+inputs = [
+  { ref = "agdt-latin", role = "publishes", via = "UPOS correspondences: AGDT v2.1 Latin against processed UD-Perseus (header of the file)" },
+  { ref = "ud-latin-perseus", role = "publishes" },
+]
+
+[artifacts.cover]
+path = "assets/latincy-treebanks-v0_4-cover.png"
+license = "public-domain"
+inputs = [
+  { ref = "gesner-historia-animalium-1551", role = "publishes", via = "\"De gulone\" woodcut: the two trees, gulo removed, set with the LatinCy label (README cover)" },
+]

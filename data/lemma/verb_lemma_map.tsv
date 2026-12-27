@@ -1,0 +1,77 @@
+# VERB lemma citation-form map (v3.10.10)
+#
+# Some source tokens tagged UPOS=VERB carry a lemma that is NOT a 1sg-present
+# citation form -- a participle form used as the lemma (dictum, missus), an
+# infinitive (facere, gustare), a self-lemmatized finite form (facit, faciam),
+# or a stray inflection/typo (posum, pro-sum). audit_verb_lemma.conforms()
+# flags these (rule: a VERB lemma ends -o / -or / -i, or is a whitelisted
+# irregular / impersonal). This map rewrites the stray lemma -> the correct
+# citation form. harmonize.verb_lemma applies it, gated to
+# {UPOS == VERB, lemma (trailing punct stripped) in map}; the map -- containing
+# only verified-wrong lemma strings that never occur as a correct VERB lemma --
+# is the safety boundary (mirrors propn_lemma). Applied across ALL splits: a
+# VERB-tagged token's lemma must be the citation form under every treebank's own
+# convention, so a violation is a defect in gold dev/test too (see DEV_PLAN).
+#
+# Homonym safety: keys like futurus/natus/solitus/dictum also occur as ADJ/NOUN
+# lemmas, but the UPOS==VERB gate leaves those untouched.
+#
+# NOT in this map (handled elsewhere):
+#   - Perseus trailing-comma lemmas (amicio, expello, ...) -> normalize strip
+#   - non-Latin-script + foreign-loan lemmas -> audit conforms() whitelist
+#   - defective/impersonal (contonat, degrandinat, sodes, infit, praeinsum, ...)
+#     -> audit IMPERSONAL/IRREGULAR whitelist
+#   - mistagged function words (in, -que) and NOUN sarda -> POS audit (deferred)
+#   - REVIEW rows (propin, exosus, improuide, oboedientia, plu, beatus, incultus,
+#     inpictus, frequens) -> probable POS errors; deferred for a second look
+#
+# wrong_lemma	correct_lemma	class	note
+adiungit	adiungo	self-lemma	self-lemmatized finite form
+agens	ago	participle	present participle as lemma
+calefactus	calefacio	participle	perfect participle as lemma
+clausum	claudo	participle	perfect participle as lemma
+conplexus	complector	deponent	deponent perf participle (con- spelling, as attested)
+des	do	self-lemma	2sg pres subj of do
+dictum	dico	participle	participle-noun as lemma (dictum-as-NOUN untouched: gate=VERB)
+dispersus	dispergo	participle	perfect participle as lemma
+esse	sum	irregular	infinitive self-lemma -> sum (update_sum -> AUX)
+est	sum	irregular	3sg self-lemma -> sum (update_sum -> AUX)
+excodicare	excodico	self-lemma	infinitive self-lemma
+explicate	explico	participle	stray adverb; gerundive of explico
+facere	facio	self-lemma	infinitive self-lemma (facio cluster)
+facerem	facio	self-lemma	facio cluster
+facerent	facio	self-lemma	facio cluster
+faciam	facio	self-lemma	facio cluster
+faciamus	facio	self-lemma	facio cluster
+faciebam	facio	self-lemma	facio cluster
+faciemus	facio	self-lemma	facio cluster
+facit	facio	self-lemma	facio cluster
+factum	facio	participle	participle-noun as lemma -> facio
+fecerat	facio	self-lemma	facio cluster (perfect stem)
+fecerimus	facio	self-lemma	facio cluster (perfect stem)
+futurus	sum	irregular	future participle of sum
+gustare	gusto	self-lemma	infinitive self-lemma
+immisit	immitto	self-lemma	form IS the 1sg immitto; lemma wrongly 3sg perf
+immutatus	immuto	participle	perfect participle as lemma
+incense	incendo	participle	stray adverb; perf participle of incendo
+inquit	inquam	irregular	3sg -> inquam citation form
+meminisse	memini	irregular	perfect infinitive -> memini (defective, -i)
+missum	mitto	participle	participle-noun as lemma
+missus	mitto	participle	perfect participle as lemma
+natus	nascor	deponent	deponent perf participle (natus-as-NOUN untouched: gate=VERB)
+obstupendus	obstupesco	participle	gerundive form as lemma
+obtusus	obtundo	participle	perfect participle as lemma
+perfectus	perficio	participle	perfect participle as lemma
+placatus	placo	participle	perfect participle as lemma
+poscimus	posco	self-lemma	self-lemmatized finite form
+posse	possum	irregular	infinitive self-lemma -> possum
+posum	possum	irregular	typo -> possum
+praeceptum	praecipio	participle	participle-noun as lemma
+pro-sum	prosum	irregular	hyphen in lemma -> prosum
+puta	puto	self-lemma	frozen imperative 'for example' -> verb puto
+significatum	significo	participle	participle-noun as lemma
+solitum	soleo	participle	semi-deponent perf participle as lemma
+solitus	soleo	participle	semi-deponent perf participle as lemma
+subiectum	subicio	participle	participle-noun as lemma
+submersum	submergo	participle	perfect participle as lemma
+uenirent	uenio	self-lemma	self-lemmatized finite form

@@ -1,0 +1,76 @@
+# Mislemmatized proper-noun lemma map (v3.10.9)
+#
+# Some source treebanks (chiefly Harrington) kept a proper noun's oblique SURFACE
+# FORM as its lemma instead of reducing it to the nominative headword, AND tagged
+# it NOUN rather than PROPN (e.g. form=Italiam lemma=Italiam upos=NOUN, Case=Acc).
+# The v3.10.8 corpus-consensus NOUN->PROPN reconciliation cannot catch these,
+# because it keys on the correct nominative lemma (Italia), not the stray form.
+#
+# This map normalizes such tokens' lemma -> nominative. harmonize.propn_lemma
+# applies it, gated to {UPOS in NOUN|PROPN, capitalized lemma, lemma==form,
+# oblique Case}; on a hit it rewrites the lemma AND promotes UPOS to PROPN (the
+# class is proper nouns by construction). Keyed on the surface FORM (== the wrong
+# lemma). Only oblique tokens are eligible, so a correct nominative (lemma==form,
+# Case=Nom) is never touched.
+#
+# Provenance:
+#   lookup     = resolved by la_latincy_lookups AND target nominative is corpus-
+#                attested PROPN-dominant (corroboration filter; mirrors v3.10.8).
+#   supplement = curated here; absent from la_latincy_lookups (gaps filed upstream).
+#
+# Deliberately EXCLUDED (documented, not errors of omission):
+#   - numerals (XIIII, XIII) and praenomen abbreviations (C., T., Q.): lemma==form ok.
+#   - 1st-decl abl=nom / Greek nominative-form / indeclinable tokens where the
+#     oblique surface already equals the true nominative (Uelia, Subura, Pansa,
+#     Andromache, Procne, Meroe, Lupercal, Bibracte, Albis, Hecube[nom sg], ...):
+#     lemma is correct. (Gate skips nominative-singular for exactly this reason.)
+#   - lookup hits whose target nominative is not corpus-PROPN (Idalium->Idalius[ADJ],
+#     Chalcidicum, Cythera, Graeculis[common noun]): excluded to avoid over-correction.
+#   - forms LASLA (gold morph) deliberately lemmatizes as the form itself
+#     (Tartara, a legitimate neut-pl headword): never override gold, and never
+#     touch dev/test. Harrington's Tartara therefore stays Tartara, matching LASLA.
+#
+# Columns: form<TAB>nominative<TAB>source<TAB>gloss
+Aenean	Aeneas	lookup	Greek acc -> Aeneas
+Ariouisti	Ariouistus	lookup	gen -> Ariovistus (Gallic king)
+Aruernos	Aruerni	lookup	acc pl -> Arverni (tribe)
+Ascanio	Ascanius	lookup	dat/abl -> Ascanius
+Beli	Belus	lookup	gen -> Belus
+Caesarem	Caesar	lookup	acc -> Caesar
+Caesari	Caesar	lookup	dat -> Caesar
+Caesaris	Caesar	lookup	gen -> Caesar
+Cererem	Ceres	lookup	acc -> Ceres
+Cyprum	Cyprus	lookup	acc -> Cyprus (island)
+Diuiciaci	Diuiciacus	lookup	gen -> Diviciacus
+Diuiciacum	Diuiciacus	lookup	acc -> Diviciacus
+Dumnorige	Dumnorix	lookup	abl -> Dumnorix
+Dumnorigem	Dumnorix	lookup	acc -> Dumnorix
+Fufio	Fufius	lookup	abl -> Fufius
+Ganymedis	Ganymedes	lookup	gen -> Ganymedes
+Habinna	Habinnas	lookup	voc -> Habinnas (Petronius)
+Haeduis	Aedui	lookup	abl pl -> Aedui (tribe; sp. Haedui->Aedui)
+Hectore	Hector	lookup	abl -> Hector
+Idaliae	Idalia	lookup	gen -> Idalia (place)
+Italiam	Italia	lookup	acc -> Italia
+Iunonis	Iuno	lookup	gen -> Iuno
+Labienum	Labienus	lookup	acc -> Labienus
+Maximo	Maximus	lookup	abl -> Maximus (cognomen)
+Norbanum	Norbanus	lookup	acc -> Norbanus
+Priamo	Priamus	lookup	abl -> Priamus
+Rhenum	Rhenus	lookup	acc -> Rhenus (river)
+Romae	Roma	lookup	gen/loc -> Roma
+Romam	Roma	lookup	acc -> Roma
+Rutenos	Ruteni	lookup	acc pl -> Ruteni (tribe)
+Samen	Samos	lookup	Greek acc -> Samos (island)
+Sisyphon	Sisyphus	lookup	Greek acc -> Sisyphus
+Tyrios	Tyrii	lookup	acc pl -> Tyrii
+Iouis	Iuppiter	supplement	gen -> Iuppiter (suppletive stem)
+Troiae	Troia	supplement	gen -> Troia
+Latio	Latium	supplement	dat -> Latium
+Sequanis	Sequani	supplement	abl pl -> Sequani (tribe)
+Galliae	Gallia	supplement	gen -> Gallia
+Galliam	Gallia	supplement	acc -> Gallia
+Tenedon	Tenedos	supplement	Greek acc -> Tenedos (island)
+Belgis	Belgae	supplement	abl pl -> Belgae (tribe)
+Heluetiorum	Heluetii	supplement	gen pl -> Helvetii (tribe)
+Sidona	Sidon	supplement	Greek acc -> Sidon (city)

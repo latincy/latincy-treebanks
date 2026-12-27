@@ -1,0 +1,41 @@
+# Closed-class UPOS map, all sources. basis=pooled_ud: built by scripts/build_closed_class_map.py
+# (additive; train-only source majority outside closed_class_upos.tsv, pooled UD share >= 0.9, n >= 50); basis=pooled_ud_absent: the source's tag never occurs in the UD gold, mapped to the gold majority; basis=pjb_policy_<date>: PJB decision, all splits.
+source	lemma	to_upos	pooled_share	n_pooled	source_majority	n_source	basis	deprel_scope
+circse	unus	DET	0.811	2744	NUM	28	pjb_policy_2026-10-28	!advmod
+harrington	alius	DET	0.992	3905	NOUN	28	pjb_policy_2026-10-28	
+harrington	ergo	ADV	0.996	1660	CCONJ	83	pooled_ud	
+harrington	hic	DET	0.963	10448	ADJ	2	pjb_policy_2026-10-28	!advmod
+harrington	igitur	PART	0.999	3596	CCONJ	29	pooled_ud	
+harrington	itaque	ADV	0.829	187	CCONJ	25	pooled_ud_absent	
+harrington	nihil	PRON	0.979	1049	X	39	pjb_policy_2026-10-28	!advmod
+harrington	noster	DET	0.956	2622	ADJ	29	pjb_policy_2026-10-28	
+harrington	quis	PRON	0.946	1958	NOUN	154	pjb_policy_2026-10-28	!advmod
+harrington	quoniam	SCONJ	0.959	389	ADV	23	pooled_ud	
+lasla	autem	PART	1.000	7700	CCONJ	1862	pooled_ud	
+lasla	ergo	ADV	0.996	1660	CCONJ	1336	pooled_ud	
+lasla	igitur	PART	0.999	3596	CCONJ	1144	pooled_ud	
+lasla	itaque	ADV	0.829	187	CCONJ	1275	pooled_ud_absent	
+lasla	quisquam	DET	1.000	166	PRON	1226	pooled_ud	
+lasla	quisquis	PRON	1.000	262	DET	888	pooled_ud	
+lasla	reliquus	DET	0.995	211	ADJ	506	pooled_ud	
+lasla	uero	PART	1.000	1342	CCONJ	1441	pooled_ud	
+lasla	unde	ADV	0.998	1702	SCONJ	639	pooled_ud	
+lasla	uniuersus	DET	1.000	277	ADJ	277	pooled_ud	
+llct	nisi	SCONJ	0.846	1698	CCONJ	135	pjb_policy_2026-10-13	
+perseus	qui	PRON	0.997	24361	DET	56	pjb_policy_2026-10-28	!advmod
+perseus	unus	DET	0.811	2744	NUM	30	pjb_policy_2026-10-28	!advmod
+proiel	alter	DET	0.767	572	ADJ	135	pjb_policy_2026-10-28	!advmod
+proiel	at	CCONJ	0.164	189	ADV	158	pjb_policy_2026-10-28	discourse
+proiel	ceterus	DET	0.419	191	ADJ	111	pjb_policy_2026-10-28	!advmod
+proiel	etenim	PART	0.156	32	ADV	26	pjb_policy_2026-10-28	
+proiel	multus	DET	0.518	1208	ADJ	554	pjb_policy_2026-10-28	!advmod
+proiel	nam	PART	0.739	1050	ADV	271	pjb_policy_2026-10-28	
+proiel	nisi	SCONJ	0.846	1698	ADV	226	pjb_policy_2026-10-13	
+proiel	noster	DET	0.956	2622	PRON	116	pjb_policy_2026-10-28	
+proiel	quicumque	DET	0.717	414	PRON	120	pjb_policy_2026-10-28	
+proiel	sicut	SCONJ	0.890	3372	ADV	303	pjb_policy_2026-10-28	mark
+proiel	talis	DET	0.971	796	PRON	20	pjb_policy_2026-10-28	
+proiel	tamquam	SCONJ	0.455	154	ADV	70	pjb_policy_2026-10-28	mark
+proiel	tantus	DET	0.531	179	ADJ	102	pjb_policy_2026-10-28	!advmod
+proiel	unus	DET	0.811	2744	NUM	466	pjb_policy_2026-10-28	!advmod
+proiel	uterque	DET	0.907	378	PRON	60	pjb_policy_2026-10-13	

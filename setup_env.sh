@@ -1,0 +1,22 @@
+#!/bin/bash
+# LatinCy environment setup script
+# Source this file to set environment variables:
+# source setup_env.sh
+
+export LATINCY_TREEBANKS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
+export LATINCY_ASSETS="$LATINCY_TREEBANKS_ROOT/assets"
+export LATINCY_ASSETS_RAW="$LATINCY_ASSETS/raw"
+export LATINCY_ASSETS_PROCESSED="$LATINCY_ASSETS/processed"
+export LATINCY_CORPUS="$LATINCY_TREEBANKS_ROOT/corpus"
+export LATINCY_CORPUS_TRAIN="$LATINCY_CORPUS/train"
+export LATINCY_CORPUS_DEV="$LATINCY_CORPUS/dev"
+export LATINCY_CORPUS_TEST="$LATINCY_CORPUS/test"
+export LATINCY_REPORTS="$LATINCY_TREEBANKS_ROOT/reports"
+export LATINCY_TREEBANKS_VERSION="$(cat "$LATINCY_TREEBANKS_ROOT/VERSION")"
+export LATINCY_PREPROCESSING_DATE="2026-08-03"
+
+echo "✅ LatinCy environment variables set:"
+echo "   LATINCY_TREEBANKS_ROOT=$LATINCY_TREEBANKS_ROOT"
+echo "   LATINCY_ASSETS=$LATINCY_ASSETS"
+echo "   LATINCY_CORPUS=$LATINCY_CORPUS"
+echo "   LATINCY_REPORTS=$LATINCY_REPORTS"

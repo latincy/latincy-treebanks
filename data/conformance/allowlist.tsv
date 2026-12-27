@@ -1,0 +1,3 @@
+# Known findings capped at max_count (counts may only fall). Reason is required.
+source	check	max_count	reason
+lasla	closed_class_upos	62	iuxta ADV 62 / ADP 61: LASLA distinguishes adverbial iuxta; pooled UD uses ADV 7.9% (a real reading, not a convention gap). quantum PRON 583 left the list 2026-10-28: substantive quantum/quanti re-lemmatized quantus DET (a3c9665, PJB); adverbial lemma deferred to WSD
